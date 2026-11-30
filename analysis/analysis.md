@@ -3,39 +3,39 @@
 
 ## `analyze.py`
 
-- Uses the data in `Final_merged_annotations.xlsx` as a starting point.
-- Pre-processes the final annotations for use in the tf-idf calculations:
-    - Hyperlink removal
-    - Hastag removal (loose their meaning, but would sneak movie titles in the most representative words list if only the '#' character was removed)
-    - User mention removal
-    - Movie title removal (only those scraped)
-    - Case and apostrophes standardization
-    - English contraction expansion
-    - Non-alphabet character removal
-    - Whitespace cleaning
+Uses the data in `Final_merged_annotations.xlsx` as a starting point.
+Pre-processes the final annotations for use in the tf-idf calculations:
+- Hyperlink removal
+- Hastag removal (loose their meaning, but would sneak movie titles in the most representative words list if only the '#' character was removed)
+- User mention removal
+- Movie title removal (only those scraped)
+- Case and apostrophes standardization
+- English contraction expansion
+- Non-alphabet character removal
+- Whitespace cleaning
 
-- Computes tf-idf scores for each word.
-- Reports 10 highest tf-idf scores per category.
-    - Result can be found in `sorted_tfidf.csv` (and `sorted_tfidf.xlsx` for easier viewing).
+Computes tf-idf scores for each word.
+Reports 10 highest tf-idf scores per category.
+- Result can be found in `sorted_tfidf.csv` (and `sorted_tfidf.xlsx` for easier viewing).
 
 Some parts took inspiration from https://www.geeksforgeeks.org/machine-learning/python-efficient-text-data-cleaning/ and https://www.geeksforgeeks.org/machine-learning/understanding-tf-idf-term-frequency-inverse-document-frequency/. The `CONTRACTIONS_DICT` was based on/inspired by https://en.wikipedia.org/wiki/Wikipedia:List_of_English_contractions.
 
 ## `topic_representation.py`
 
-- Creates a csv file containing every post of a specific topic code.
-    - Results are the files: `CIRC_posts.csv`, `CONTENT_posts.csv`, `CRAFT_posts.csv`, `HUMOR_posts.csv`, `REACT_posts.csv` and `VIEWING_posts.csv` found in the data folder.
+Creates a csv file containing every post of a specific topic code.
+Results are the files: `CIRC_posts.csv`, `CONTENT_posts.csv`, `CRAFT_posts.csv`, `HUMOR_posts.csv`, `REACT_posts.csv` and `VIEWING_posts.csv` found in the data folder.
 
 
 # LLM Category Summaries
 
 ## `claude_prompt_template.md` in `llm_input`
 
-- Template to use for each topic category. Run once per category, each in a new or incognito chat.
-- Use the files created by `topic_representation.py` to fill in the section marked by the `post` XML tags.
-- Uses XML tags for structure and clear promt section delimitations.
-- Inspired by https://claude.com/resources/articles/best-practices-for-prompt-engineering#how-to-use-prompt-engineering.
+Template to use for each topic category. Run once per category, each in a new or incognito chat.
+Use the files created by `topic_representation.py` to fill in the section marked by the `post` XML tags.
+Uses XML tags for structure and clear promt section delimitations.
+Inspired by https://claude.com/resources/articles/best-practices-for-prompt-engineering#how-to-use-prompt-engineering.
 
-- Each promt ran in a separate incognito chat using Claude Sonnet 5.5 at High effort by pasting the engineered prompt directly.
+Each promt ran in a separate incognito chat using Claude Sonnet 5.5 at High effort by pasting the engineered prompt directly.
 
 The results, found in the `llm_output` folder, can be seen below.
 
