@@ -28,7 +28,7 @@ Results are the files: `CIRC_posts.csv`, `CONTENT_posts.csv`, `CRAFT_posts.csv`,
 
 # LLM Category Summaries
 
-## `claude_prompt_template.md` in `llm_input`
+## `claude_prompt_template.txt` in `llm_input`
 
 Template to use for each topic category. Run once per category, each in a new or incognito chat.
 Use the files created by `topic_representation.py` to fill in the section marked by the `post` XML tags.
